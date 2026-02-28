@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;600&display=swap');
+
+:root {
+    --bg-dark: #05070a;
+    --bg-panel: #0d1117;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-color: #00F3FF;
+    --terminal-green: #0aff0a;
+    --terminal-bg: #0c0c0c;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    background: #000;
+    overflow: hidden;
+}
+
+/* --- Layout --- */
+.main-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.robot-area {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* The "Void" Background */
+    background: radial-gradient(circle at center, #1a1f35 0%, #05070a 100%);
+    background-size: 200% 200%;
+    animation: void-shift 15s ease infinite;
+    overflow: hidden;
+    transition: width 0.3s ease;
+}
+
+@keyframes void-shift {
+    0% {
+        background-position: 50% 50%;
+    }
+
+    50% {
+        background-position: 52% 48%;
+    }
+
+    100% {
+        background-position: 50% 50%;
+    }
+}
+
+
+/* Optional Starfield effect can be added later */
+
+.sidebar-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+
+.sidebar-toggle:hover {
+    background: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.terminal-sidebar {
+    width: 350px;
+    background: var(--terminal-bg);
+    border-left: 2px solid var(--terminal-green);
+    display: flex;
+    flex-direction: column;
+    font-family: 'VT323', monospace;
+    padding: 10px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+    box-shadow: -5px 0 20px rgba(0, 255, 0, 0.1);
+    z-index: 50;
+}
+
+.terminal-sidebar.collapsed {
+    transform: translateX(100%);
+    position: absolute;
+    /* Remove from flow when collapsed effectively */
+    right: 0;
+    height: 100%;
+}
+
+/* --- Terminal UI --- */
+.terminal-header {
+    border-bottom: 1px solid var(--terminal-green);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    color: var(--terminal-green);
+    text-shadow: 0 0 5px var(--terminal-green);
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.terminal-logs {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 1.1rem;
+    color: #ddd;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--terminal-green) transparent;
+}
+
+.terminal-logs::-webkit-scrollbar {
+    width: 6px;
+}
+
+.terminal-logs::-webkit-scrollbar-thumb {
+    background-color: var(--terminal-green);
+}
+
+.log-entry {
+    padding: 2px 5px;
+    border-left: 2px solid transparent;
+    animation: fadeIn 0.3s ease;
+}
+
+.log-entry.info {
+    border-left-color: #2196F3;
+    color: #64b5f6;
+}
+
+.log-entry.success {
+    border-left-color: var(--terminal-green);
+    color: var(--terminal-green);
+}
+
+.log-entry.warn {
+    border-left-color: #FFC107;
+    color: #ffd54f;
+}
+
+.log-entry.error {
+    border-left-color: #F44336;
+    color: #e57373;
+}
+
+.log-entry.thought {
+    border-left-color: #9C27B0;
+    color: #ba68c8;
+    font-style: italic;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- Chat Input Area (in Terminal or Overlay?) --- */
+/* Let's put a main interaction input at bottom of robot area */
+.interaction-area {
+    position: absolute;
+    bottom: 40px;
+    width: 60%;
+    max-width: 600px;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    color: white;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: 0.2s;
+}
+
+.chat-input:focus {
+    border-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+/* --- SVG Styles (Ported) --- */
+#robot-head {
+    animation: float-head 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+#robot-body {
+    animation: breathe-body 6s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.robot-eye {
+    animation: blink 4s infinite;
+    transform-origin: center;
+}
+
+.core-glow {
+    animation: pulse-core 3s infinite;
+}
+
+/* Keyframes */
+@keyframes float-head {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes breathe-body {
+
+    0%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(1.02);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    48%,
+    52%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes pulse-core {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* --- Robot Wrapper & Overlay --- */
+.robot-wrapper {
+    position: relative;
+    width: 400px;
+    /* Base width matching SVG viewbox */
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.robot-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#robot-screen-overlay {
+    position: absolute;
+    /* 
+       Mapping SVG viewBox (400x550) to Percentages:
+       Screen X: 100 / 400 = 25%
+       Screen Y: 100 / 550 = 18.18%
+       Screen W: 200 / 400 = 50%
+       Screen H: 180 / 550 = 32.72%
+    */
+    top: 18.18%;
+    left: 25%;
+    width: 50%;
+    height: 32.72%;
+
+    visibility: visible !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    /* Changed from none to allow game interactions */
+    z-index: 10;
+
+    /* IMPORTANT: Sync this animation with the SVG head animation */
+    animation: float-head 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* Ensure #robot-head in SVG has the same animation */
+#robot-head {
+    animation: float-head 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.eyes-container {
+    display: flex;
+    gap: 20%;
+    /* Relative to container width */
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    /* Slight optical adjustment */
+}
+
+.eye {
+    width: 25%;
+    /* Relative to screen width 200px -> 50px */
+    height: 33%;
+    /* Relative to screen height 180px -> 60px */
+    background: #00F3FF;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00F3FF;
+    transition: all 0.2s;
+}
+
+/* --- Voice Indicator --- */
+.voice-indicator {
+    position: absolute;
+    bottom: 30px;
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--accent-color);
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: var(--accent-color);
+    font-family: 'VT323';
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.voice-indicator.active {
+    opacity: 1;
+    animation: pulse-mic 1s infinite alternate;
+}
+
+@keyframes pulse-mic {
+    from {
+        box-shadow: 0 0 5px var(--accent-color);
+    }
+
+    to {
+        box-shadow: 0 0 15px var(--accent-color);
+    }
+}
+
+/* --- Games in Face --- */
+.face-game-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'VT323';
+    color: white;
+    background: black;
+    /* Ensure it covers anything behind it */
+    border-radius: 30px;
+    /* Match screen radius */
+}
+
+/* --- Remove Old Overlays --- */
+.overlay,
+.interaction-area {
+    display: none !important;
+}
+
+/* --- Terminal Input Area --- */
+.terminal-input-area {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--terminal-green);
+    margin-top: 10px;
+}
+
+.terminal-text-input {
+    flex: 1;
+    background: rgba(0, 255, 0, 0.05);
+    border: 1px solid var(--terminal-green);
+    color: var(--terminal-green);
+    padding: 10px 12px;
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    outline: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.terminal-text-input:focus {
+    background: rgba(0, 255, 0, 0.1);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.terminal-text-input::placeholder {
+    color: rgba(0, 255, 0, 0.4);
+}
+
+.terminal-send-btn {
+    background: var(--terminal-green);
+    border: none;
+    color: #000;
+    padding: 10px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.terminal-send-btn:hover {
+    box-shadow: 0 0 15px var(--terminal-green);
+    transform: scale(1.05);
+}

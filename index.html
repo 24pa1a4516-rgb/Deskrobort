@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-layout">
+        <!-- Robot Area (The Void) -->
+        <div class="robot-area">
+            <button id="toggle-sidebar" class="sidebar-toggle">_TERMINAL</button>
+
+            <div class="robot-wrapper">
+                <!-- Screen Container Overlay -->
+                <!-- Positioned absolute relative to .robot-wrapper -->
+                <div id="robot-screen-overlay" class="face-screen" style="visibility:hidden;">
+                    <!-- Visibility hidden initially until CSS loads position -->
+                    <div id="screen-content" class="screen-content">
+                        <!-- Default Eyes -->
+                        <div class="eyes-container" id="eyes-container">
+                            <div class="eye left"></div>
+                            <div class="eye right"></div>
+                        </div>
+                        <!-- Game Container (Hidden by default) -->
+                        <div id="face-game-container" class="face-game-container" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- START SVG Asset -->
+                <!-- Removed width/height attributes to let CSS control size via wrapper -->
+                <svg viewBox="0 0 400 550" fill="none" xmlns="http://www.w3.org/2000/svg" class="robot-svg">
+                    <defs>
+                        <linearGradient id="screen_gradient" x1="200" y1="100" x2="200" y2="300"
+                            gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#1A1A1A" />
+                            <stop offset="1" stop-color="#000000" />
+                        </linearGradient>
+
+                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                            <feMerge>
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+
+                        <radialGradient id="shadow_grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                            gradientTransform="translate(200 500) rotate(90) scale(40 120)">
+                            <stop stop-color="black" stop-opacity="0.5" />
+                            <stop offset="1" stop-color="black" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Shadow Base -->
+                    <ellipse cx="200" cy="500" rx="100" ry="20" fill="url(#shadow_grad)" />
+
+                    <!-- BODY GROUP -->
+                    <g id="robot-body">
+                        <!-- Neck -->
+                        <rect x="175" y="300" width="50" height="40" rx="5" fill="#333" />
+                        <!-- Torso -->
+                        <path
+                            d="M130 320 H 270 Q 290 320 290 340 V 460 Q 290 480 270 480 H 130 Q 110 480 110 460 V 340 Q 110 320 130 320"
+                            fill="#F4F4F9" stroke="#E0E0E0" stroke-width="4" />
+
+                        <!-- Panel Lines -->
+                        <path d="M110 420 H 290" stroke="#E0E0E0" stroke-width="2" />
+                        <rect x="180" y="435" width="40" height="30" rx="5" fill="#DDD" />
+
+                        <!-- Core -->
+                        <circle cx="200" cy="370" r="28" fill="#222" stroke="#444" stroke-width="2" />
+                        <circle class="core-glow" cx="200" cy="370" r="14" fill="#00F3FF" filter="url(#glow)" />
+
+                        <!-- Arms -->
+                        <g transform="translate(100, 330) rotate(15)">
+                            <circle cx="0" cy="0" r="28" fill="#333" />
+                            <rect x="-18" y="0" width="36" height="80" rx="18" fill="#F4F4F9" stroke="#E0E0E0"
+                                stroke-width="3" />
+                            <circle cx="0" cy="80" r="20" fill="#333" />
+                        </g>
+                        <g transform="translate(300, 330) rotate(-15)">
+                            <circle cx="0" cy="0" r="28" fill="#333" />
+                            <rect x="-18" y="0" width="36" height="80" rx="18" fill="#F4F4F9" stroke="#E0E0E0"
+                                stroke-width="3" />
+                            <circle cx="0" cy="80" r="20" fill="#333" />
+                        </g>
+
+                        <!-- Feet -->
+                        <path d="M140 475 V 490 A 10 10 0 0 0 150 500 H 180 V 480" fill="#F4F4F9" stroke="#E0E0E0"
+                            stroke-width="3" />
+                        <path d="M260 475 V 490 A 10 10 0 0 1 250 500 H 220 V 480" fill="#F4F4F9" stroke="#E0E0E0"
+                            stroke-width="3" />
+                    </g>
+
+                    <!-- HEAD GROUP -->
+                    <g id="robot-head">
+                        <line x1="200" y1="80" x2="200" y2="50" stroke="#E0E0E0" stroke-width="6"
+                            stroke-linecap="round" />
+                        <circle cx="200" cy="45" r="8" fill="#FF4757" />
+
+                        <rect x="75" y="75" width="250" height="230" rx="50" fill="#F4F4F9" stroke="#E0E0E0"
+                            stroke-width="4" />
+
+                        <path d="M75 160 H 65 A 10 10 0 0 0 55 170 V 210 A 10 10 0 0 0 65 220 H 75" fill="#333" />
+                        <path d="M325 160 H 335 A 10 10 0 0 0 345 170 V 210 A 10 10 0 0 0 335 220 H 325" fill="#333" />
+
+                        <!-- Screen Space (Now Black, Content in Overlay) -->
+                        <rect x="100" y="100" width="200" height="180" rx="35" fill="black" stroke="#333"
+                            stroke-width="2" />
+
+                        <path d="M110 115 Q 150 160 290 115" stroke="white" stroke-opacity="0.1" stroke-width="3"
+                            stroke-linecap="round" style="pointer-events:none; z-index: 10;" />
+
+                        <!-- Mouth -->
+                        <path d="M185 240 Q 200 245 215 240" stroke="#00F3FF" stroke-width="3" stroke-linecap="round"
+                            stroke-opacity="0.5" />
+                    </g>
+                </svg>
+            </div>
+            <!-- END SVG -->
+
+            <div class="voice-indicator" id="voice-indicator">
+                <span class="mic-icon">🎙️</span> Listening...
+            </div>
+        </div>
+
+        <!-- Right Side Terminal -->
+        <div class="terminal-sidebar">
+            <div class="terminal-header">
+                <span>> TERMINAL</span>
+                <span style="font-size: 1rem; opacity: 0.7;">v1.0.5</span>
+            </div>
+            <div class="terminal-logs" id="terminal-logs">
+                <div class="log-entry info">[SYSTEM] Boot sequence initiated...</div>
+            </div>
+            <div class="terminal-input-area">
+                <input type="text" id="text-input" class="terminal-text-input" placeholder="Type a command..."
+                    autocomplete="off">
+                <button id="send-btn" class="terminal-send-btn">▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Games Overlay -->
+    <div id="game-overlay" class="overlay">
+        <div class="game-container">
+            <div id="game-content"></div>
+            <button id="close-game-btn" class="close-game">QUIT</button>
+        </div>
+    </div>
+
+    <script src="games.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
